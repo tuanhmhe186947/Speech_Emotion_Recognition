@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "speech-emotion-recognition"
+version = "0.1.0"
+description = "Reproducible speech emotion recognition pipeline for RAVDESS, CREMA-D, TESS, and SAVEE."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "joblib>=1.3",
+    "librosa>=0.10",
+    "matplotlib>=3.7",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "seaborn>=0.13",
+    "soundfile>=0.12",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+training = [
+    "tensorflow>=2.15",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+ser = "speech_emotion_recognition.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+exclude = [".uv-cache", "notebooks"]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]

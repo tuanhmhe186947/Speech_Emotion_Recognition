@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.uv-cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data, models, reports, and generated artifacts
+data/raw/
+data/processed/
+models/
+reports/
+artifacts/
+*.keras
+*.h5
+*.joblib
+*.npy
+*.npz
+data_path.csv
+
+# Audio and archives should stay out of git unless intentionally tracked with LFS.
+*.wav
+*.mp3
+*.flac
+*.zip
+*.tar
+*.tar.gz
+
+# Secrets
+kaggle.json
